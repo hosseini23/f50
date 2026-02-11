@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل اختصاصی کلن F50</title>
+    
+    <style>
+        /* تنظیمات کلی و پس‌زمینه */
+        
+		body {
+    background-image: url('bg.jpg');
+    background-size: cover; /* عکس تمام صفحه رو پر می‌کنه */
+    background-position: center; /* مرکز عکس رو نشون میده */
+    background-attachment: fixed; /* وقتی اسکرول می‌کنی عکس تکون نمی‌خوره */
+    background-repeat: no-repeat;
+}
+		body {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* صفحه خوش‌آمدگویی */
+       #welcome-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* عکس مخصوص صفحه خوش‌آمدگویی را اینجا بگذار */
+    background-image: url('bg.jpg'); 
+    
+    /* تنظیمات برای اینکه عکس کل صفحه را پر کند */
+   /* ترکیب عکس و لایه تیره برای بهتر دیده شدن متن */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    
+    display: flex;
+    flex-direction: column; /* برای اینکه متن‌ها زیر هم قرار بگیرند */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: 0.8s;
+}
+
+        .f50-logo {
+            font-size: 70px;
+            color: #eb4b4b;
+            text-shadow: 0 0 20px #eb4b4b;
+            margin-bottom: 20px;
+        }
+
+        .enter-btn {
+            background: transparent;
+            border: 2px solid #eb4b4b;
+            color: white;
+            padding: 12px 40px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .enter-btn:hover {
+            background: #eb4b4b;
+            box-shadow: 0 0 20px #eb4b4b;
+        }
+
+        /* استایل پنل چت و لیست (شیشه‌ای) */
+        .main-container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 50px;
+        }
+
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .chat-section { flex: 2; height: 400px; display: flex; flex-direction: column; }
+        .member-list { flex: 1; }
+
+        #chat-messages { flex-grow: 1; overflow-y: auto; margin-bottom: 10px; }
+        .msg { background: rgba(255,255,255,0.05); padding: 8px; margin-bottom: 5px; border-radius: 5px; }
+        .msg-user { color: #eb4b4b; font-weight: bold; }
+
+        input { background: #333; border: none; padding: 10px; color: white; width: 70%; border-radius: 5px; }
+        button.send-btn { background: #eb4b4b; border: none; padding: 10px 20px; color: white; cursor: pointer; border-radius: 5px; }
+
+        .member-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #333; }
+        .action-btns button { font-size: 10px; margin-left: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>HussainF50
+<div class="admin-section">
+    <h2>مدیریت اعضای کلن F50</h2>
+    <table id="userTable">
+        <thead>
+            <tr>
+                <th>نام کاربر</th>
+                <th>نقش</th>
+                <th>عملیات مدیریتی</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr id="user-1">
+                <td>Ali_Warrior</td>
+                <td class="role">Member</td>
+                <td>
+                    <button class="btn-promote" onclick="promoteUser('user-1')">ارتقا به Moderator</button>
+                    <button class="btn-kick" onclick="kickUser('Ali_Warrior', 'user-1')">اخراج</button>
+                </td>
+            </tr>
+            <tr id="user-2">
+                <td>Reza_Hero</td>
+                <td class="role">Member</td>
+                <td>
+                    <button class="btn-promote" onclick="promoteUser('user-2')">ارتقا به Moderator</button>
+                    <button class="btn-kick" onclick="kickUser('Reza_Hero', 'user-2')">اخراج</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div id="admin-sidebar" class="admin-only">
+    <h3>کلن مدیریت F50</h3>
+    <ul>
+        <li><button onclick="manageUsers()">مدیریت اعضا</button></li>
+        <li><button onclick="editClanInfo()">ویرایش اطلاعات کلن</button></li>
+        <li><button onclick="viewLogs()">مشاهده گزارشات سیستم</button></li>
+    </ul>
+</div>
+
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <h1 class="f50-logo">F50 CLAN</h1>
+            <p>خوش آمدید </p>
+            <button class="enter-btn" onclick="enterSite()">ورود به F50 </button>
+        </div>
+    </div>
+
+    <h2 style="margin-top: 30px; text-shadow: 0 0 10px #eb4b4b;"> Clan F50</h2>
+
+    <div class="main-container">
+        <div class="member-list glass-panel">
+            <h3>آنلاین</h3>
+            <div class="member-item" id="user-1">
+                <span>Hussain (Admin)</span>
+                <div class="action-btns">
+                    <button onclick="muteUser('user-1')">MUTE</button>
+                </div>
+            </div>
+            <div class="member-item" id="user-2">
+                <span>Ali_CS</span>
+                <div class="action-btns">
+                    <button onclick="kickUser('user-2', 'Ali_CS')">KICK</button>
+                    <button onclick="muteUser('user-2')">MUTE</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-section glass-panel">
+            <div id="chat-messages">
+                <div class="msg"><span class="msg-user">System:</span> به چت خوش آمدید.</div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="user-input" placeholder="چیزی بنویسید...">
+                <button class="send-btn" onclick="sendMessage()">ارسال</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تابع ورود
+        function enterSite() {
+            document.getElementById('welcome-screen').style.transform = 'translateY(-100%)';
+        }
+
+        // تابع ارسال پیام
+        function sendMessage() {
+            const input = document.getElementById('user-input');
+            const chat = document.getElementById('chat-messages');
+            if(input.value.trim() !== "") {
+                const div = document.createElement('div');
+                div.className = 'msg';
+                div.innerHTML = '<span class="msg-user">Hussain:</span> ' + input.value;
+                chat.appendChild(div);
+                input.value = "";
+                chat.scrollTop = chat.scrollHeight;
+            }
+        }
+
+        // توابع مدیریت
+        function kickUser(id, name) {
+            if(confirm('آیا از اخراج ' + name + ' مطمئن هستید؟')) {
+                document.getElementById(id).remove();
+            }
+        }
+
+        function muteUser(id) {
+            const el = document.getElementById(id);
+            el.style.opacity = el.style.opacity === '0.5' ? '1' : '0.5';
+        }
+
+        // ارسال با اینتر
+        document.getElementById('user-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+		// فرض کنیم این اطلاعات از سرور (Java) می‌آید
+const currentUser = {
+    name: "Hussain",
+    role: "ADMIN" // یا "USER"
+};
+
+if (currentUser.role === "ADMIN") {
+    // اگر ادمین بود، بخش مدیریتی را نشان بده
+    document.querySelector('.admin-only').style.display = 'block';
+}
+   // تابع برای اخراج کاربر
+function kickUser(userName, rowId) {
+    if (confirm("آیا مطمئن هستی که میخواهی " + userName + " را از کلن اخراج کنی؟")) {
+        const row = document.getElementById(rowId);
+        row.style.display = 'none'; // حذف ردیف از جدول
+        alert(userName + " با موفقیت اخراج شد.");
+    }
+}
+
+// تابع برای ارتقای رنک
+function promoteUser(rowId) {
+    const row = document.getElementById(rowId);
+    const roleCell = row.querySelector('.role');
+    roleCell.innerHTML = "Moderator";
+    roleCell.style.color = "#f1c40f"; // تغییر رنگ به طلایی برای مودریتور
+    alert("کاربر با موفقیت ارتقا یافت!");
+}
+    
+   
+   
+    
+    </script>
+</body>
+</html>
